@@ -3,81 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khám Phá Cùng Những Vì Sao</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Góc Nhìn Những Vì Sao</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-blue: #4a90e2;
-            --primary-purple: #8e44ad;
-            --text-color: #2c3e50;
-            --bg-color: #ffffff;
-            --success-color: #27ae60;
+            --primary-purple: #9b59b6;
+            --soft-bg: #ffffff;
+            --text-dark: #2c3e50;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--text-dark);
             margin: 0;
+            padding: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            line-height: 1.6;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             width: 90%;
-            padding: 40px 20px;
+            margin: 40px auto;
             text-align: center;
         }
 
-        .hero-image {
+        .main-img {
             width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
             margin-bottom: 30px;
         }
 
-        h1 {
+        .star-divider {
             color: var(--primary-purple);
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            font-size: 24px;
+            margin: 20px 0;
         }
 
-        .star-icon {
-            color: var(--primary-blue);
-            font-size: 1.2rem;
-            margin: 0 5px;
-        }
-
-        .question-section {
-            text-align: left;
-            margin-bottom: 40px;
-            background: #fdfdfd;
-            padding: 20px;
+        .question-card {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 25px;
             border-radius: 15px;
-            border-left: 5px solid var(--primary-blue);
+            border: 1px solid #f0f0f0;
+            text-align: left;
+            transition: all 0.3s ease;
         }
 
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 10px;
+        .question-card:hover {
+            border-color: var(--primary-blue);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-top: 0;
+            color: var(--primary-blue);
         }
 
         textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
             font-family: inherit;
-            resize: vertical;
+            font-size: 1rem;
             box-sizing: border-box;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.3s;
         }
 
-        button {
+        textarea:focus {
+            border-color: var(--primary-purple);
+        }
+
+        .btn-feedback {
             background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
             color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+
+        .btn-feedback:active {
+            transform: scale(0.95);
+        }
+
+        .response-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            animation: slideIn 0.5s forwards;
+        }
+
+        .logic-feedback {
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .compliment {
+            color: #8e44ad;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .footer {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .positive { background-color: #f0fdf4; border-left: 5px solid #22c55e; }
+        .neutral { background-color: #f8fafc; border-left: 5px solid #64748b; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://i.ibb.co/VpfXm5D/Ngoi-Nham-Co-Kien-Truc-Doc-Dao-De-Ngam-Sao-4.jpg" alt="Ngắm sao" class="main-img">
+        
+        <div class="star-divider">✦ ✦ ✦</div>
+
+        <div class="question-card">
+            <h3>1. Tại sao bạn biết họ đang ngắm sao?</h3>
+            <textarea id="ans1" rows="3" placeholder="Gợi ý: Quan sát tư thế và dụng cụ xung quanh..."></textarea>
+            <button class="btn-feedback" onclick="handleQ1()">Phản hồi</button>
+            <div id="res1" class="response-box">
+                <div class="logic-feedback" id="logic1"></div>
+                <div class="compliment">Bạn đã hoàn thành rất tốt — cách bạn xử lý vấn đề cho thấy tư duy ngày càng rõ ràng và tiến bộ.</div>
+            </div>
+        </div>
